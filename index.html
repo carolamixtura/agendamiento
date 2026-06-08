@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaufmann — Agendamiento de Servicio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header" id="appHeader">
+    <div class="header-logo">Kaufmann</div>
+    <div class="header-title">Agendamiento de Servicio</div>
+    <div></div>
+  </header>
+
+  <div class="progress-bar-wrapper" id="progressBarWrapper">
+    <div class="progress-steps" id="progressSteps"></div>
+  </div>
+
+  <main class="app-main" id="appMain">
+
+    <!-- ══ SCREEN 0 — HOME ══ -->
+    <section class="screen" id="screen-0">
+      <div class="home-wrap">
+        <div class="home-left">
+          <div class="home-left-inner">
+            <p class="home-eyebrow">Kaufmann · Servicio Técnico</p>
+            <h1 class="home-title">Agenda tu<br>próximo<br>servicio.</h1>
+            <p class="home-subtitle">Selecciona fecha, hora y agencia en menos de dos minutos. Simple, rápido y sin llamadas.</p>
+            <button class="btn-home-cta" id="btnHomeStart">
+              Agendar servicio <span class="home-arrow">→</span>
+            </button>
+          </div>
+        </div>
+        <div class="home-right">
+          <div class="home-steps-wrap">
+            <p class="home-steps-label">En 3 pasos</p>
+            <div class="home-step">
+              <div class="hs-num">01</div>
+              <div class="hs-body">
+                <div class="hs-title">Tu vehículo y servicio</div>
+                <div class="hs-desc">Ingresa tu patente, obtén los datos del vehículo automáticamente y selecciona el tipo de atención.</div>
+              </div>
+            </div>
+            <div class="home-step">
+              <div class="hs-num">02</div>
+              <div class="hs-body">
+                <div class="hs-title">Fecha, hora y agencia</div>
+                <div class="hs-desc">Elige una fecha disponible en el calendario, un horario y la sucursal de tu preferencia.</div>
+              </div>
+            </div>
+            <div class="home-step">
+              <div class="hs-num">03</div>
+              <div class="hs-body">
+                <div class="hs-title">Confirmación</div>
+                <div class="hs-desc">Revisa el resumen completo y confirma tu cita. Recibirás un comprobante por correo.</div>
+              </div>
+            </div>
+            <div class="home-consult">
+              <div class="home-consult-body">
+                <p class="home-consult-title">Consultar mis reservas</p>
+                <p class="home-consult-desc">Si ya agendaste tu atención en taller, puedes consultar con tu código de reserva.</p>
+              </div>
+              <a href="./consultar.html" class="btn-consult">Consultar →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SCREEN 1 — Vehículo · Servicio · Observaciones · Asignación ══ -->
+    <section class="screen" id="screen-1">
+
+      <!-- A: Vehículo (always visible) -->
+      <div class="form-section" id="sectionA">
+        <div class="section-hdr">
+          <span class="section-letter">A</span>
+          <span class="section-ttl">Tu Vehículo</span>
+        </div>
+        <div class="plate-row">
+          <div class="plate-input-wrap">
+            <label class="lbl-micro">PATENTE</label>
+            <input type="text" id="plateInput" class="plate-input-lg" placeholder="ABCD12" maxlength="7" autocomplete="off" inputmode="text" autocapitalize="characters" spellcheck="false">
+          </div>
+          <button class="btn-search-lg" id="btnSearch">Buscar</button>
+          <div class="plate-ok" id="plateOk">
+            <span class="plate-ok-icon">✓</span> Vehículo verificado
+          </div>
+        </div>
+        <div class="auto-fields" id="autoFields">
+          <div class="auto-fields-caption">Datos obtenidos automáticamente</div>
+          <div class="fields-g3">
+            <div class="auto-field">
+              <div class="auto-lbl">TIPO DE VEHÍCULO</div>
+              <div class="auto-val" id="autoType">—</div>
+              <div class="auto-ul"></div>
+            </div>
+            <div class="auto-field">
+              <div class="auto-lbl">MARCA</div>
+              <div class="auto-val" id="autoBrand">—</div>
+              <div class="auto-ul"></div>
+            </div>
+            <div class="auto-field">
+              <div class="auto-lbl">MODELO</div>
+              <div class="auto-val" id="autoModel">—</div>
+              <div class="auto-ul"></div>
+            </div>
+          </div>
+          <div class="fields-g3" style="margin-top:20px">
+            <div class="auto-field">
+              <div class="auto-lbl">VIN / CHASSIS</div>
+              <div class="auto-val mono" id="autoVin">—</div>
+              <div class="auto-ul"></div>
+            </div>
+            <div class="auto-field">
+              <div class="auto-lbl">AÑO</div>
+              <div class="auto-val" id="autoYear">—</div>
+              <div class="auto-ul"></div>
+            </div>
+            <div class="auto-field">
+              <div class="auto-lbl blue">KILOMETRAJE ACTUAL *</div>
+              <input type="text" id="mileageInput" class="mileage-input" placeholder="Ej: 45.000 km" inputmode="numeric" autocomplete="off">
+              <div class="auto-ul active"></div>
+            </div>
+          </div>
+          <div class="field-note">* Campo obligatorio</div>
+        </div>
+      </div>
+
+      <!-- B: Tipo de Servicio (hidden until vehicle + mileage complete) -->
+      <div class="form-section" id="sectionB" style="display:none">
+        <div class="section-div"></div>
+        <div class="section-hdr">
+          <span class="section-letter">B</span>
+          <span class="section-ttl">Tipo de Servicio</span>
+        </div>
+        <div class="svc-grid" id="serviceGrid">
+          <button class="svc-card" data-service="desabollado" data-label="Desabollado y Pintura">
+            <div class="svc-num">01</div>
+            <div class="svc-body">
+              <div class="svc-name">Desabollado y Pintura</div>
+              <div class="svc-desc">Reparación de carrocería y pintura automotriz</div>
+            </div>
+            <div class="svc-arrow">→</div>
+          </button>
+          <button class="svc-card" data-service="mantenimiento" data-label="Mantenimiento">
+            <div class="svc-num">02</div>
+            <div class="svc-body">
+              <div class="svc-name">Mantenimiento</div>
+              <div class="svc-desc">Revisión periódica según km o tiempo del fabricante</div>
+            </div>
+            <div class="svc-arrow">→</div>
+          </button>
+          <button class="svc-card" data-service="reparacion" data-label="Reparación">
+            <div class="svc-num">03</div>
+            <div class="svc-body">
+              <div class="svc-name">Reparación</div>
+              <div class="svc-desc">Atención de fallas mecánicas, eléctricas o estructurales</div>
+            </div>
+            <div class="svc-arrow">→</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- C: Observaciones (hidden until service selected) -->
+      <div class="form-section" id="sectionC" style="display:none">
+        <div class="section-div"></div>
+        <div class="section-hdr">
+          <span class="section-letter">C</span>
+          <span class="section-ttl">Observaciones Adicionales</span>
+        </div>
+        <p class="section-sub">Selecciona todas las que apliquen</p>
+        <div class="obs-grid" id="obsGrid">
+          <button class="obs-chip" data-obs="mantencion">Mantención</button>
+          <button class="obs-chip" data-obs="bateria">Revisión de batería</button>
+          <button class="obs-chip" data-obs="frenos">Revisión de frenos</button>
+          <button class="obs-chip" data-obs="neumaticos">Revisión de neumáticos</button>
+          <button class="obs-chip" data-obs="aceite">Fuga de aceite</button>
+          <button class="obs-chip" data-obs="luces">Revisión de luces</button>
+          <button class="obs-chip" data-obs="ac">Revisión de A/C</button>
+          <button class="obs-chip" data-obs="carroceria">Ruidos / Carrocería</button>
+          <button class="obs-chip" data-obs="motor">Ruido de motor</button>
+        </div>
+        <div class="obs-count" id="obsCount"></div>
+        <div class="textarea-group">
+          <label class="lbl-micro">COMENTARIOS PARA EL ASESOR</label>
+          <div class="ta-wrap">
+            <textarea id="advisorNotes" class="obs-textarea" placeholder="Describe cualquier problema específico..." maxlength="500"></textarea>
+            <div class="char-counter"><span id="charCount">0</span> / 500</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- D: Asignación (hidden until service selected) -->
+      <div class="form-section" id="sectionD" style="display:none; padding-bottom:120px">
+        <div class="section-div"></div>
+        <div class="section-hdr">
+          <span class="section-letter">D</span>
+          <span class="section-ttl">Agencia y Asesor</span>
+        </div>
+
+        <!-- Mode selector -->
+        <div class="booking-mode-grid" id="bookingModeGrid">
+          <button class="mode-option" id="modeAdvisor" data-mode="advisor">
+            <div class="mode-icon">&#9998;</div>
+            <div class="mode-body">
+              <div class="mode-title">Quiero elegir quién me atiende</div>
+              <div class="mode-desc">Selecciona asesor y visualiza su disponibilidad</div>
+            </div>
+          </button>
+          <button class="mode-option" id="modeBranch" data-mode="branch">
+            <div class="mode-icon">&#9200;</div>
+            <div class="mode-body">
+              <div class="mode-title">Quiero la primera hora disponible</div>
+              <div class="mode-desc">Elige sucursal y te asignamos el primer horario libre</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Panel: Elegir Asesor -->
+        <div id="panelAdvisor" style="display:none">
+          <div class="last-visit-card" id="lastVisitCard">
+            <div class="lv-bar"></div>
+            <div class="lv-body">
+              <div class="lv-caption">Última atención registrada</div>
+              <div class="lv-info">15 ene 2026 · Agencia Las Condes · Asesor: Juan Pérez Soto</div>
+            </div>
+            <button class="btn-modify" id="btnModify">Modificar</button>
+          </div>
+          <div class="fields-g3" id="assignDropdowns">
+            <div class="sel-group">
+              <label class="lbl-micro">REGIÓN</label>
+              <div class="sel-wrap">
+                <select class="sel-field" id="regionSelect">
+                  <option value="">Seleccionar</option>
+                  <option value="rm">Región Metropolitana</option>
+                  <option value="v">Región de Valparaíso</option>
+                  <option value="viii">Región del Biobío</option>
+                </select>
+              </div>
+            </div>
+            <div class="sel-group">
+              <label class="lbl-micro">SUCURSAL</label>
+              <div class="sel-wrap">
+                <select class="sel-field" id="branchSelect">
+                  <option value="">Seleccionar</option>
+                  <option value="las-condes">Agencia Las Condes</option>
+                  <option value="providencia">Agencia Providencia</option>
+                  <option value="vitacura">Agencia Vitacura</option>
+                </select>
+              </div>
+            </div>
+            <div class="sel-group">
+              <label class="lbl-micro">ASESOR</label>
+              <div class="sel-wrap">
+                <select class="sel-field" id="advisorSelect">
+                  <option value="">Sin preferencia</option>
+                  <option value="juan-perez">Juan Pérez Soto</option>
+                  <option value="maria-garcia">María García López</option>
+                  <option value="pedro-silva">Pedro Silva Ramírez</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel: Elegir Sucursal -->
+        <div id="panelBranch" style="display:none">
+          <div class="sel-group" style="max-width:360px">
+            <label class="lbl-micro">SUCURSAL</label>
+            <div class="sel-wrap">
+              <select class="sel-field" id="branchSelectAuto">
+                <option value="">Seleccionar sucursal</option>
+                <option value="las-condes">Agencia Las Condes</option>
+                <option value="providencia">Agencia Providencia</option>
+                <option value="vitacura">Agencia Vitacura</option>
+              </select>
+            </div>
+          </div>
+          <div class="auto-assign-note" id="autoAssignNote" style="display:none">
+            <span class="aai">&#10003;</span> Se buscará el primer horario disponible y se asignará un asesor automáticamente.
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══ SCREEN 2 — Fecha · Hora · Contacto ══ -->
+    <section class="screen" id="screen-2">
+      <div class="ctx-bar" id="ctxBar2">
+        <div class="ctx-items" id="ctxItems2"></div>
+        <button class="ctx-change" onclick="goToStep(1)">Cambiar</button>
+      </div>
+      <div class="dt-layout">
+        <!-- Left: Calendar -->
+        <div class="cal-side">
+          <h2 class="side-title">Elige tu fecha y hora</h2>
+          <p class="side-sub">Selecciona una fecha disponible</p>
+          <div class="cal-card card">
+            <div class="calendar-nav">
+              <button class="cal-nav-btn" id="calPrev" aria-label="Mes anterior">‹</button>
+              <span class="cal-month-label" id="calMonthLabel"></span>
+              <button class="cal-nav-btn" id="calNext" aria-label="Mes siguiente">›</button>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+          </div>
+          <div class="cal-legend">
+            <span class="legend-avail"></span><span class="legend-txt">Disponible</span>
+            <span class="legend-sel"></span><span class="legend-txt">Seleccionado</span>
+          </div>
+          <div class="date-summary" id="dateSummary"></div>
+        </div>
+        <!-- Right: Time + Contact -->
+        <div class="tc-side">
+          <div class="time-section" id="timeSection">
+            <div class="time-hdr" id="timeHdr">Selecciona una fecha para ver horarios disponibles</div>
+            <div class="slots-am hidden" id="slotsAM"></div>
+            <div class="slots-pm-lbl hidden" id="slotsPmLbl">Tarde</div>
+            <div class="slots-pm hidden" id="slotsPM"></div>
+            <div class="auto-advisor-badge hidden" id="autoAdvisorBadge"></div>
+          </div>
+          <div class="contact-section" id="contactSection" style="display:none">
+            <div class="contact-div-line"><span>Tus datos de contacto</span></div>
+            <div class="cfields-grid">
+              <div class="cf-group">
+                <label class="cf-lbl" for="fname">Nombre completo</label>
+                <input type="text" id="fname" class="cf-input" placeholder="Carlos Pérez Morales" autocomplete="name" autocapitalize="words">
+                <span class="field-error" id="fnameError"></span>
+              </div>
+              <div class="cf-group">
+                <label class="cf-lbl" for="rut">RUT</label>
+                <input type="text" id="rut" class="cf-input" placeholder="12.345.678-9" maxlength="12" autocomplete="off">
+                <span class="field-error" id="rutError"></span>
+              </div>
+              <div class="cf-group">
+                <label class="cf-lbl" for="email">Correo electrónico</label>
+                <input type="email" id="email" class="cf-input" placeholder="correo@email.com" autocomplete="email">
+                <span class="field-error" id="emailError"></span>
+              </div>
+              <div class="cf-group">
+                <label class="cf-lbl" for="phone">Teléfono</label>
+                <input type="tel" id="phone" class="cf-input" placeholder="+56 9 1234 5678" autocomplete="tel" inputmode="tel">
+                <span class="field-error" id="phoneError"></span>
+              </div>
+            </div>
+            <div class="method-group">
+              <label class="cf-lbl">Contacto preferido</label>
+              <div class="method-chips" id="methodChips">
+                <button class="method-chip" data-method="telefono">Teléfono</button>
+                <button class="method-chip active" data-method="whatsapp">WhatsApp</button>
+                <button class="method-chip" data-method="correo">Correo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SCREEN 3 — Resumen y Confirmación ══ -->
+    <section class="screen" id="screen-3">
+      <div class="summary-layout">
+        <div class="summary-panel">
+          <div class="summary-card card">
+            <div class="sc-accent"></div>
+            <h2 class="sc-title">Resumen de tu agendamiento</h2>
+            <p class="sc-sub">Revisa que todo sea correcto antes de confirmar</p>
+            <div class="sc-body" id="summaryBody"></div>
+          </div>
+        </div>
+        <div class="action-panel">
+          <div class="appt-card card">
+            <div class="appt-bar"></div>
+            <div class="appt-lbl">Tu cita</div>
+            <div class="appt-day" id="apptDay">—</div>
+            <div class="appt-date" id="apptDate">—</div>
+            <div class="appt-time" id="apptTime">—</div>
+            <div class="appt-branch" id="apptBranch">—</div>
+          </div>
+          <div class="ref-badge-v2" id="refBadge"></div>
+          <div class="privacy-card card">
+            <label class="privacy-row">
+              <input type="checkbox" id="privacyCheck" class="prv-check">
+              <span class="prv-custom"></span>
+              <span class="prv-text">Acepto expresamente la política de privacidad de Comercial Kaufmann S.A.</span>
+            </label>
+            <a href="#" class="prv-link">Ver política completa →</a>
+          </div>
+          <button class="btn-confirm" id="btnConfirm">Confirmar agendamiento</button>
+          <p class="confirm-note">Al confirmar recibirás un correo con los detalles de tu cita.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SCREEN 4 — Confirmación exitosa ══ -->
+    <section class="screen" id="screen-4">
+      <div class="success-wrap">
+        <div class="success-check">✓</div>
+        <h1 class="success-title">Tu hora está confirmada.</h1>
+        <div class="success-ref" id="successRef"></div>
+        <p class="success-email" id="successEmail"></p>
+        <div class="success-layout">
+          <div class="success-detail card" id="successSummary"></div>
+          <div class="success-next card">
+            <div class="sn-title">Próximos pasos</div>
+            <div class="sn-steps">
+              <div class="sn-step">
+                <div class="sn-bullet"></div>
+                <div class="sn-text">Llega <strong>10 minutos antes</strong> de tu hora a la agencia</div>
+              </div>
+              <div class="sn-step">
+                <div class="sn-bullet"></div>
+                <div class="sn-text">Trae las llaves del vehículo y tu cédula de identidad</div>
+              </div>
+              <div class="sn-step">
+                <div class="sn-bullet"></div>
+                <div class="sn-text">Tu asesor te contactará vía <strong id="successContactMethod">WhatsApp</strong> para confirmar detalles</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="success-actions">
+          <button class="btn-outline" onclick="addToCalendar()">Agregar al calendario</button>
+          <button class="btn-primary" onclick="resetFlow()">Agendar otro servicio →</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer" id="appFooter">
+    <button class="btn-back" id="btnBack">Cancelar</button>
+    <button class="btn-primary" id="btnNext">Continuar →</button>
+  </footer>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

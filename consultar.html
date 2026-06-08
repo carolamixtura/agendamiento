@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaufmann — Consultar Reserva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <div class="header-logo">Kaufmann</div>
+    <div class="header-title">Consultar Reserva</div>
+    <div></div>
+  </header>
+
+  <main class="app-main">
+    <section class="screen active" id="cqScreen">
+      <div class="cq-wrap">
+
+        <!-- ══ ESTADO 1 — Buscar ══ -->
+        <div class="cq-state cq-enter" id="stateSearch">
+          <div class="cq-narrow">
+            <div class="card cq-form-card">
+              <div class="sc-accent"></div>
+              <h2 class="sc-title">Consultar Reserva</h2>
+              <p class="sc-sub">Ingresa tus datos para encontrar tu agendamiento</p>
+              <div class="cq-fields">
+                <div class="cf-group">
+                  <label class="cf-lbl" for="cqRut">RUT</label>
+                  <input type="text" id="cqRut" class="cf-input" placeholder="12.345.678-9" maxlength="12" autocomplete="off" inputmode="text">
+                  <span class="field-error" id="cqRutError"></span>
+                </div>
+                <div class="cf-group">
+                  <label class="cf-lbl" for="cqPlate">Patente</label>
+                  <input type="text" id="cqPlate" class="cf-input cq-plate" placeholder="ABCD12" maxlength="7" autocapitalize="characters" autocomplete="off" spellcheck="false">
+                  <span class="field-error" id="cqPlateError"></span>
+                </div>
+                <div class="cf-group">
+                  <label class="cf-lbl" for="cqCode">Código de Reserva</label>
+                  <input type="text" id="cqCode" class="cf-input cq-mono" placeholder="KFM-2026-XXXXX" autocomplete="off">
+                  <span class="field-error" id="cqCodeError"></span>
+                </div>
+              </div>
+              <button class="btn-primary cq-search-btn" id="btnConsultar">Consultar Reserva</button>
+              <p class="confirm-note cq-note">Ingresa los datos tal como aparecen en tu correo de confirmación.</p>
+            </div>
+            <div class="cq-return">
+              <a href="./index.html" class="cq-back-link">← Volver al inicio</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ ESTADO 2 — Reserva Encontrada ══ -->
+        <div class="cq-state" id="stateFound" style="display:none">
+          <div class="cq-found-grid">
+            <div class="cq-detail-col">
+              <div class="card cq-detail-card">
+                <div class="sc-accent"></div>
+                <div class="cq-found-hdr">
+                  <div>
+                    <h2 class="sc-title">Reserva Encontrada</h2>
+                    <p class="sc-sub" id="foundRef">Código: —</p>
+                  </div>
+                  <span class="cq-status">Confirmada</span>
+                </div>
+                <div class="sc-body" id="foundBody"></div>
+              </div>
+            </div>
+            <div class="cq-action-col">
+              <div class="appt-card card">
+                <div class="appt-bar"></div>
+                <div class="appt-lbl">Tu cita</div>
+                <div class="appt-day"    id="foundDay">—</div>
+                <div class="appt-date"   id="foundDate">—</div>
+                <div class="appt-time"   id="foundTime">—</div>
+                <div class="appt-branch" id="foundBranch">—</div>
+              </div>
+              <button class="btn-confirm" id="btnReschedule">Reagendar Reserva →</button>
+              <button class="cq-btn-cancel" id="btnCancelInit">Anular Reserva</button>
+              <div class="cq-return" style="margin-top:0">
+                <a href="./index.html" class="cq-back-link">← Volver al inicio</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ ESTADO 3 — Confirmar Anulación ══ -->
+        <div class="cq-state" id="stateCancel" style="display:none">
+          <div class="cq-narrow">
+            <div class="card cq-cancel-card">
+              <div class="cq-cancel-icon">!</div>
+              <h2 class="sc-title">¿Deseas anular esta reserva?</h2>
+              <p class="cq-cancel-ref" id="cancelRef">—</p>
+              <p class="cq-cancel-warning">Esta acción liberará la hora reservada y <strong>no podrá deshacerse</strong>.</p>
+              <div class="cq-cancel-btns">
+                <button class="btn-outline" id="btnCancelBack">Volver</button>
+                <button class="cq-btn-destroy" id="btnCancelConfirm">Sí, Anular Reserva</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ ESTADO 4 — Reserva Anulada ══ -->
+        <div class="cq-state" id="stateCancelled" style="display:none">
+          <div class="cq-success-wrap">
+            <div class="success-check cq-done-check">✓</div>
+            <h1 class="success-title">Reserva anulada exitosamente.</h1>
+            <div class="success-ref" id="cancelledRef"></div>
+            <div class="card cq-cancelled-detail" id="cancelledDetail"></div>
+            <p class="confirm-note">Tu reserva ha sido anulada correctamente.</p>
+            <div class="success-actions">
+              <a href="./index.html" class="btn-primary">Agendar nueva hora →</a>
+              <a href="./index.html" class="btn-outline">Cerrar</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+</div>
+<script src="consultar.js"></script>
+</body>
+</html>
